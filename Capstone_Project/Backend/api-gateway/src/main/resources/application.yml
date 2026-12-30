@@ -1,0 +1,76 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins:
+              - "http://localhost:5173"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowed-headers:
+              - "*"
+            allow-credentials: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: organizer-service
+          uri: lb://organizer-service
+          predicates:
+            - Path=/api/organizers/**
+
+        - id: event-service-events
+          uri: lb://event-service
+          predicates:
+            - Path=/api/events/**
+
+        - id: event-service-categories
+          uri: lb://event-service
+          predicates:
+            - Path=/api/categories/**
+
+        - id: ticket-service
+          uri: lb://ticket-service
+          predicates:
+            - Path=/api/tickets/**
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+
+        - id: checkin-service
+          uri: lb://checkin-service
+          predicates:
+            - Path=/api/checkins/**
+
+        - id: report-service
+          uri: lb://ticket-service
+          predicates:
+            - Path=/api/reports/**
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
