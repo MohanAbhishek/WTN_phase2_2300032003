@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Wipro TalentNext - Day 10 Spring Cloud Gateway",
+    "description": "Tests Exercise 2 & 3 (All requests via API Gateway :8080), Exercise 4 (Eureka discovery routing & actuator), and Exercise 5 (Direct vs Gateway comparison).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Gateway Routed Requests (Port 8080 - Exercise 2 & 3)",
+      "item": [
+        {
+          "name": "Create Student via Gateway (POST :8080/api/students)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"CSE\",\n  \"email\": \"aarav@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "students"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Students via Gateway (GET :8080/api/students)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "students"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Course via Gateway (POST :8080/api/courses)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Spring Cloud Gateway\",\n  \"department\": \"CSE\",\n  \"credits\": 4\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/courses",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Courses via Gateway (GET :8080/api/courses)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/courses",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Record Marks via Gateway (POST :8080/api/marks)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 95.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/marks",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "marks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Marks by Student via Gateway (GET :8080/api/marks/student/1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/marks/student/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "marks",
+                "student",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Service Discovery Routing & Actuator (Exercise 4)",
+      "item": [
+        {
+          "name": "Inspect Active Gateway Routes (GET :8080/actuator/gateway/routes)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/actuator/gateway/routes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "gateway",
+                "routes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Discovery Locator Route - Student Service (GET :8080/student-service/students)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/student-service/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "student-service",
+                "students"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Direct Service Access for Comparison (Exercise 5)",
+      "item": [
+        {
+          "name": "Direct Student Service (GET :8081/students - No X-Gateway-Routed header)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/students",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "students"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Direct Course Service (GET :8082/courses)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/courses",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "courses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Direct Marks Service (GET :8083/marks)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/marks",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "marks"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Wipro TalentNext - Day 12 Apache Kafka Event-Driven Microservices",
+    "description": "Triggers Student Registration -> Kafka Producer -> student-events -> Kafka Consumer -> Marks Service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Register Student (Publishes Kafka Event to student-events)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"CSE\",\n  \"email\": \"aarav.sharma@example.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Verify Received Kafka Events in Marks Service (GET :8083/marks/events)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8083/marks/events",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "marks",
+            "events"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Verify Auto-Initialized Marks Record in Marks Service (GET :8083/marks)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8083/marks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "marks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Update Marks Score for Student 1 (PUT :8083/marks/1?score=92.5)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8083/marks/1?score=92.5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "marks",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "score",
+              "value": "92.5"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Exercise 4: Enable service discovery-based routing via Eureka
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      # Exercise 2: Explicit routes using Eureka load-balanced URIs (lb://)
+      routes:
+        - id: student-service-route
+          uri: lb://student-service
+          predicates:
+            - Path=/api/students/**
+          filters:
+            - StripPrefix=1
+
+        - id: course-service-route
+          uri: lb://course-service
+          predicates:
+            - Path=/api/courses/**
+          filters:
+            - StripPrefix=1
+
+        - id: marks-service-route
+          uri: lb://marks-service
+          predicates:
+            - Path=/api/marks/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read-only

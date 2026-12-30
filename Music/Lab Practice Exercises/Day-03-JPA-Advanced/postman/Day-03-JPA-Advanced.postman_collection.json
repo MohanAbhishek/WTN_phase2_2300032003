@@ -1,0 +1,425 @@
+{
+  "info": {
+    "name": "Wipro TalentNext - Day 03 Spring Data JPA Advanced Operations",
+    "description": "Tests Exercise 1 (Pagination & Sorting), Exercise 2 (One-to-One, One-to-Many, Many-to-Many), and Exercise 3 (Custom JPQL Queries).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Department CSE (POST /api/departments)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"departmentName\": \"CSE\",\n  \"building\": \"Block A\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/departments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "departments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Create Department ECE (POST /api/departments)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"departmentName\": \"ECE\",\n  \"building\": \"Block B\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/departments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "departments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Create Course Spring Boot (POST /api/courses)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Spring Boot\",\n  \"credits\": 4\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Create Course Microservices (POST /api/courses)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Microservices\",\n  \"credits\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Create Student 1 with Address, Dept & Courses (POST /api/students)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"marks\": 91.5,\n  \"address\": {\n    \"street\": \"12 MG Road\",\n    \"city\": \"Hyderabad\",\n    \"state\": \"Telangana\",\n    \"zipCode\": \"500001\"\n  },\n  \"departmentId\": 1,\n  \"courseIds\": [\n    1,\n    2\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Create Student 2 (POST /api/students)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Priya Nair\",\n  \"email\": \"priya@example.com\",\n  \"marks\": 95.0,\n  \"address\": {\n    \"street\": \"45 Park Street\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"zipCode\": \"560001\"\n  },\n  \"departmentId\": 2,\n  \"courseIds\": [\n    1\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Create Student 3 (POST /api/students)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rohan Verma\",\n  \"email\": \"rohan@example.com\",\n  \"marks\": 78.0,\n  \"address\": {\n    \"street\": \"88 Ring Road\",\n    \"city\": \"Vijayawada\",\n    \"state\": \"Andhra Pradesh\",\n    \"zipCode\": \"520001\"\n  },\n  \"departmentId\": 1,\n  \"courseIds\": [\n    2\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Ex1 - Paginated Students (GET /api/students/paginated?page=0&size=2&sortBy=studentName&sortDir=asc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/paginated?page=0&size=2&sortBy=studentName&sortDir=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "paginated"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            },
+            {
+              "key": "sortBy",
+              "value": "studentName"
+            },
+            {
+              "key": "sortDir",
+              "value": "asc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Ex1 - Sort Students by Name (GET /api/students/sort/name?sortDir=asc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/sort/name?sortDir=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "sort",
+            "name"
+          ],
+          "query": [
+            {
+              "key": "sortDir",
+              "value": "asc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Ex1 - Sort Students by Marks (GET /api/students/sort/marks?sortDir=desc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/sort/marks?sortDir=desc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "sort",
+            "marks"
+          ],
+          "query": [
+            {
+              "key": "sortDir",
+              "value": "desc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Ex1 - Students by Department (GET /api/students/department/CSE)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/department/CSE?page=0&size=5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "department",
+            "CSE"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Ex3 - JPQL Top Performers (GET /api/students/jpql/top-performers?minMarks=85)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/jpql/top-performers?minMarks=85",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "jpql",
+            "top-performers"
+          ],
+          "query": [
+            {
+              "key": "minMarks",
+              "value": "85"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Ex3 - JPQL Search by Keyword (GET /api/students/jpql/search?keyword=aa)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/jpql/search?keyword=aa",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "jpql",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "aa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Ex3 - JPQL Students by Course (GET /api/students/jpql/course/Spring Boot)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/jpql/course/Spring%20Boot",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "jpql",
+            "course",
+            "Spring Boot"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Ex3 - JPQL Average Marks by Department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/jpql/average-marks-by-department",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "jpql",
+            "average-marks-by-department"
+          ]
+        }
+      }
+    }
+  ]
+}
