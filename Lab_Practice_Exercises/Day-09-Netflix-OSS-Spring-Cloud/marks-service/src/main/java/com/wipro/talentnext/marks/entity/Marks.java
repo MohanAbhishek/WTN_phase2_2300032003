@@ -1,0 +1,43 @@
+package com.wipro.talentnext.marks.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "marks")
+public class Marks {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long marksId;
+
+    @Column(nullable = false)
+    private Long studentId;
+
+    @Column(nullable = false)
+    private Long courseId;
+
+    @Column(nullable = false)
+    private Double score;
+
+    @Column(length = 5)
+    private String grade;
+
+    public Marks() {
+    }
+
+    public Long getMarksId() { return marksId; }
+    public void setMarksId(Long marksId) { this.marksId = marksId; }
+    public Long getStudentId() { return studentId; }
+    public void setStudentId(Long studentId) { this.studentId = studentId; }
+    public Long getCourseId() { return courseId; }
+    public void setCourseId(Long courseId) { this.courseId = courseId; }
+    public Double getScore() { return score; }
+    public void setScore(Double score) { this.score = score; }
+    public String getGrade() { return grade; }
+    public void setGrade(String grade) { this.grade = grade; }
+}

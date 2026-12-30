@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Wipro TalentNext - Day 13 Backend Mini Project",
+    "description": "End-to-end Postman collection via API Gateway (Port 8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Course via Gateway (POST :8080/api/courses)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Spring Cloud Microservices\",\n  \"department\": \"CSE\",\n  \"credits\": 4\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Register Student via Gateway (POST :8080/api/students -> Kafka)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"CSE\",\n  \"email\": \"aarav@example.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Get Student + Courses via OpenFeign + Resilience4J (GET :8080/api/students/1/courses)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/students/1/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "students",
+            "1",
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Record Marks via Gateway (POST :8080/api/marks)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 94.0\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/marks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "marks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Get Marks for Student 1 via Gateway (GET :8080/api/marks/student/1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/marks/student/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "marks",
+            "student",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}
